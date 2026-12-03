@@ -1,0 +1,139 @@
+---
+title: "Assignment 3: Statistical Analysis of Women's E-Commerce Clothing Reviews"
+author: "Triniese Thompson"
+date: "2026-09-07"
+output: html_document
+---
+
+# Introduction
+
+Dataset: Women's E-Commerce Clothing Reviews
+
+Source: Kaggle
+
+Research Question:
+
+What factors most influence customer ratings and recommendations for women's clothing products?
+
+# Load Dataset
+
+The dataset was loaded into R using the following code.
+
+```{r}
+clothing <- read.csv("/Users/macuser/Desktop/Advanced Data Analytics/Womens Clothing E-Commerce Reviews.csv")
+
+head(clothing)
+```
+
+
+# Question 1: Graphical Visualization
+
+To examine the relationship between customer age and product ratings, I created a scatter plot.
+
+```{r}
+plot(clothing$Age,
+     clothing$Rating,
+     main = "Customer Age vs Product Rating",
+     xlab = "Customer Age",
+     ylab = "Product Rating",
+     col = "blue",
+     pch = 19)
+```
+
+Explanation:
+
+This scatter plot shows the relationship between customer age and product ratings. Each point represents a customer review. The graph helps visualize whether customer age appears to influence product ratings.
+
+# Question 2: Descriptive Statistics
+
+To summarize the ratings, I calculated the mean, median, and standard deviation.
+
+```{r}
+mean(clothing$Rating)
+
+median(clothing$Rating)
+
+sd(clothing$Rating)
+```
+
+Explanation:
+
+The mean rating represents the average customer rating. The median represents the middle rating value. The standard deviation measures how much ratings vary from the average rating.
+
+# Question 3: Correlation and Regression Analysis
+
+First, I measured the relationship between customer age and rating using correlation analysis.
+
+```{r}
+cor.test(clothing$Age,
+         clothing$Rating)
+```
+
+Next, I applied a linear regression model.
+
+```{r}
+model1 <- lm(Rating ~ Age,
+             data = clothing)
+
+summary(model1)
+```
+
+Finally, I created a scatter plot with a regression line.
+
+```{r}
+plot(clothing$Age,
+     clothing$Rating,
+     main = "Age and Rating Relationship",
+     xlab = "Age",
+     ylab = "Rating",
+     col = "blue",
+     pch = 19)
+
+abline(model1,
+       col = "red",
+       lwd = 2)
+```
+
+Explanation:
+
+The correlation coefficient measures the strength of the relationship between Age and Rating. The regression analysis determines whether Age significantly predicts customer ratings. The red regression line shows the overall relationship between the variables.
+
+# Question 4: Histogram
+
+To examine the distribution of ratings, I created a histogram.
+
+```{r}
+hist(clothing$Rating,
+     main = "Distribution of Customer Ratings",
+     xlab = "Rating",
+     col = "lightblue",
+     border = "black")
+```
+
+Explanation:
+
+The histogram shows the distribution of customer ratings. This helps determine whether ratings are normally distributed or concentrated around certain values.
+
+# Question 5: T-Test
+
+To determine whether ratings differ between customers who recommended a product and those who did not, I divided the dataset into two groups and performed a t-test.
+
+```{r}
+recommended <- subset(clothing,
+                      Recommended.IND == 1)
+
+not_recommended <- subset(clothing,
+                          Recommended.IND == 0)
+
+t.test(recommended$Rating,
+       not_recommended$Rating)
+```
+
+Explanation:
+
+The t-test compares the average ratings of customers who recommended a product versus customers who did not recommend a product. A p-value less than 0.05 indicates a statistically significant difference between the groups.
+
+# Conclusion
+
+This analysis examined customer ratings and recommendations using the Women's E-Commerce Clothing Reviews dataset. Graphical analysis, descriptive statistics, correlation analysis, linear regression, histograms, and a t-test were used to better understand customer behavior and product satisfaction. The results provide insight into factors that may influence ratings and recommendations within women's clothing products.
+
