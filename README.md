@@ -28,3 +28,7 @@ Women's E-Commerce Clothing Reviews Dataset
 - clothing_reviews.csv
 - Assignment3.Rmd
 - Assignment3.html
+  
+## D3 Visualizations
+
+[D3 Visualization](d3-visualization/)
